@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('edutransit-color-scheme');
+        if (stored === 'dark' || stored === 'light') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (_e) {}
+    </script>
+    <meta
+      name="description"
+      content="EduTransit GIS — Interactive WebGIS and spatial Machine Learning platform mapping higher-education transit accessibility and satellite campus suitability across Jabodetabek and Karawang."
+    />
+    <title>EduTransit GIS — Jabodetabek Transit Accessibility & Campus Suitability</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --surface-canvas: light-dark(#f4f6f9, #0e131b);
+  --surface-panel: light-dark(rgba(255, 255, 255, 0.92), rgba(16, 22, 32, 0.9));
+  --surface-solid: light-dark(#ffffff, #141c28);
+  --surface-subtle: light-dark(#eef2f7, #1b2535);
+  --border-hairline: light-dark(#d8e0ea, #263244);
+  --border-strong: light-dark(#b7c4d6, #384962);
+
+  --text-primary: light-dark(#0f172a, #f1f5f9);
+  --text-secondary: light-dark(#475569, #94a3b8);
+  --text-muted: light-dark(#64748b, #7b8da6);
+
+  --brand-cobalt: light-dark(#2563eb, #60a5fa);
+  --brand-cobalt-solid: #2563eb;
+  --signal-emerald: light-dark(#059669, #10b981);
+  --signal-amber: light-dark(#d97706, #f59e0b);
+  --signal-crimson: light-dark(#dc2626, #ef4444);
+  --signal-violet: light-dark(#7c3aed, #a78bfa);
+  --signal-cyan: light-dark(#0284c7, #38bdf8);
+
+  --shadow-float: light-dark(
+    0 10px 30px -12px rgba(15, 23, 42, 0.16),
+    0 14px 36px -12px rgba(2, 6, 23, 0.65)
+  );
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  accent-color: var(--brand-cobalt-solid);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Accessible visually-hidden utility with focus opt-out for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--brand-cobalt-solid);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* High-contrast keyboard focus ring across all interactive elements */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-cobalt);
+  outline-offset: 2px;
+}
+
+/* Floating glass cartographic surface */
+.hud-panel {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Brand-consistent form fallback for browsers without accent-color */
+@supports not (accent-color: #2563eb) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--brand-cobalt-solid);
+    cursor: pointer;
+  }
+}
+
+/* MapLibre attribution & zoom polish */
+.maplibregl-ctrl-group {
+  background: var(--surface-panel) !important;
+  border: 1px solid var(--border-hairline) !important;
+  box-shadow: var(--shadow-float) !important;
+  backdrop-filter: blur(10px);
+}
+
+.maplibregl-ctrl-group button {
+  color: var(--text-primary) !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border-hairline) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--surface-panel) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text-secondary) !important;
+}
+
+/* Respect OS reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
