@@ -1,6 +1,10 @@
+[![CI Pipeline](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml/badge.svg)](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml)
+
 # EduTransit GIS
 
 **Jabodetabek Transit Accessibility & Campus Suitability Platform**
+
+Live app: [https://edutransit.tegarwk.dev/](https://edutransit.tegarwk.dev/)
 
 Interactive WebGIS and spatial Machine Learning platform mapping mass-transit accessibility for 266 higher-education institutions and forecasting satellite campus suitability across 299 sub-districts (*kecamatan*) in Greater Jakarta (Jabodetabek) and Karawang.
 
@@ -94,14 +98,16 @@ bun run test
 bun run build
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers (Static Assets)
 
-Connect this repository in the Cloudflare Pages dashboard with:
-- **Root directory**: `web`
+Configured in `web/wrangler.jsonc` for Cloudflare Workers Static Assets with SPA fallback and observability enabled:
+- **Root directory**: `/web`
 - **Build command**: `bun run build`
-- **Build output directory**: `dist`
+- **Deploy command**: `npx wrangler deploy`
+- **Preview command**: `npx wrangler preview`
 
 Or deploy manually via Wrangler from `web/`:
 ```bash
-bunx wrangler pages deploy dist --project-name edutransit-gis
+bun run build
+bunx wrangler deploy
 ```
