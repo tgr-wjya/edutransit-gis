@@ -28,15 +28,15 @@ EduTransit GIS separates metric UTM48S geospatial processing and Spatial Cross-V
 
 ```mermaid
 flowchart LR
-    RAW["6 Canonical Shapefiles (20 MB, UTM48S & WGS84)"] --> PY["Python Pipeline (pipeline/)"]
-    PY --> FEAT["UTM48S Feature Extraction & Douglas-Peucker Simplification"]
+    RAW["6 Canonical Shapefiles (20 MB, UTM48S and WGS84)"] --> PY["Python Pipeline"]
+    PY --> FEAT["UTM48S Feature Extraction and Douglas-Peucker"]
     PY --> CV["Spatial GroupKFold vs Stratified 5-Fold CV"]
     FEAT --> GEO["6 Web GeoJSON Layers (1.8 MB)"]
-    CV --> ART["RF Tree JSON (0.25 MB) + Evaluation Metrics + Parity Fixtures"]
-    GEO --> CF["Cloudflare Workers Static Assets (edutransit.tegarwk.dev)"]
+    CV --> ART["RF Tree JSON (0.25 MB), Metrics, Parity Fixtures"]
+    GEO --> CF["Cloudflare Workers Static Assets"]
     ART --> CF
     CF --> MAP["MapLibre GL JS (Carto Vector Tiles, 60 FPS)"]
-    CF --> TSML["Pure TypeScript RF + Saabas Explainer (<0.1 ms)"]
+    CF --> TSML["Pure TypeScript RF and Saabas (under 0.1 ms)"]
 ```
 
 ```text
