@@ -12,6 +12,7 @@ coverage.xml
 web/node_modules/
 web/dist/
 web/.vite/
+web/.wrangler/
 .lighthouseci/
 
 # Local env and OS

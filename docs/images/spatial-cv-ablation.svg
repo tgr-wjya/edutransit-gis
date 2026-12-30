@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" role="img" aria-label="Spatial GroupKFold versus Stratified 5-Fold Cross-Validation Accuracy Across Models and Feature Sets">
+<defs><style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style></defs>
+<rect width="840" height="340" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+<text x="28" y="30" fill="#F8FAFC" font-size="15" font-weight="700">Spatial GroupKFold vs Stratified 5-Fold Accuracy (299 Sub-districts, 22 Municipalities)</text>
+<text x="28" y="49" fill="#94A3B8" font-size="11.5">Adding raw rail/BRT distance (+2 Transit) lowers Spatial CV accuracy across all models due to Jakarta-to-regency geographic shift.</text>
+<line x1="70" y1="274.0" x2="810" y2="274.0" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="278.0" text-anchor="end" fill="#94A3B8" font-size="11">65%</text>
+<line x1="70" y1="244.6" x2="810" y2="244.6" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="248.6" text-anchor="end" fill="#94A3B8" font-size="11">70%</text>
+<line x1="70" y1="215.1" x2="810" y2="215.1" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="219.1" text-anchor="end" fill="#94A3B8" font-size="11">75%</text>
+<line x1="70" y1="185.7" x2="810" y2="185.7" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="189.7" text-anchor="end" fill="#94A3B8" font-size="11">80%</text>
+<line x1="70" y1="156.3" x2="810" y2="156.3" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="160.3" text-anchor="end" fill="#94A3B8" font-size="11">85%</text>
+<line x1="70" y1="126.9" x2="810" y2="126.9" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="130.9" text-anchor="end" fill="#94A3B8" font-size="11">90%</text>
+<line x1="70" y1="97.4" x2="810" y2="97.4" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="101.4" text-anchor="end" fill="#94A3B8" font-size="11">95%</text>
+<line x1="70" y1="68.0" x2="810" y2="68.0" stroke="#1E293B" stroke-width="1"/>
+<text x="60" y="72.0" text-anchor="end" fill="#94A3B8" font-size="11">100%</text>
+<rect x="109.3" y="107.4" width="48" height="166.6" rx="4" fill="#3B82F6"/>
+<text x="133.3" y="101.4" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">93.3%</text>
+<rect x="169.3" y="123.1" width="48" height="150.9" rx="4" fill="#F59E0B"/>
+<text x="193.3" y="117.1" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">90.6%</text>
+<rect x="229.3" y="101.5" width="48" height="172.5" rx="4" fill="#10B981"/>
+<text x="253.3" y="95.5" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">94.3%</text>
+<text x="193.3" y="296" text-anchor="middle" fill="#F1F5F9" font-size="12" font-weight="600">Logistic Regression</text>
+<rect x="356.0" y="131.0" width="48" height="143.0" rx="4" fill="#3B82F6"/>
+<text x="380.0" y="125.0" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">89.3%</text>
+<rect x="416.0" y="140.8" width="48" height="133.2" rx="4" fill="#F59E0B"/>
+<text x="440.0" y="134.8" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">87.6%</text>
+<rect x="476.0" y="127.0" width="48" height="147.0" rx="4" fill="#10B981"/>
+<text x="500.0" y="121.0" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">90.0%</text>
+<text x="440.0" y="296" text-anchor="middle" fill="#F1F5F9" font-size="12" font-weight="600">HistGradientBoosting</text>
+<rect x="602.7" y="164.5" width="48" height="109.5" rx="4" fill="#3B82F6"/>
+<text x="626.7" y="158.5" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">83.6%</text>
+<rect x="662.7" y="194.0" width="48" height="80.0" rx="4" fill="#F59E0B"/>
+<text x="686.7" y="188.0" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">78.6%</text>
+<rect x="722.7" y="154.6" width="48" height="119.4" rx="4" fill="#10B981"/>
+<text x="746.7" y="148.6" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">85.3%</text>
+<text x="686.7" y="296" text-anchor="middle" fill="#F1F5F9" font-size="12" font-weight="600">Random Forest (Serving)</text>
+<rect x="70" y="312" width="11" height="11" rx="2" fill="#3B82F6"/>
+<text x="86" y="321" fill="#CBD5E1" font-size="11">5 Spatial Features (Spatial CV)</text>
+<rect x="302.4" y="312" width="11" height="11" rx="2" fill="#F59E0B"/>
+<text x="318.4" y="321" fill="#CBD5E1" font-size="11">+2 Transit Features (Spatial CV)</text>
+<rect x="541.2" y="312" width="11" height="11" rx="2" fill="#10B981"/>
+<text x="557.2" y="321" fill="#CBD5E1" font-size="11">5 Spatial Features (Stratified CV)</text>
+</svg>
