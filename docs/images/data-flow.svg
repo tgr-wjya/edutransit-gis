@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 256" role="img" aria-label="how edutransit gis works: shapefiles go through a python pipeline to produce compact geojson map layers and a random forest json file, both served as a static website on cloudflare workers">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748B"/>
+    </marker>
+    <clipPath id="clip-b1"><rect x="28" y="108" width="140" height="80" rx="8"/></clipPath>
+    <clipPath id="clip-b2"><rect x="202" y="92" width="186" height="112" rx="8"/></clipPath>
+    <clipPath id="clip-b3a"><rect x="424" y="78" width="166" height="66" rx="8"/></clipPath>
+    <clipPath id="clip-b3b"><rect x="424" y="152" width="166" height="66" rx="8"/></clipPath>
+    <clipPath id="clip-b4"><rect x="626" y="92" width="186" height="112" rx="8"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="840" height="256" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- header -->
+  <text x="28" y="34" fill="#F8FAFC" font-size="15" font-weight="700">how edutransit gis works</text>
+  <text x="28" y="54" fill="#94A3B8" font-size="11.5">map cleanup and model training run ahead of time in python; the website is just static files.</text>
+
+  <!-- box 1: shapefiles -->
+  <g clip-path="url(#clip-b1)">
+    <rect x="28" y="108" width="140" height="80" fill="#1E293B"/>
+    <rect x="28" y="108" width="140" height="4" fill="#64748B"/>
+  </g>
+  <rect x="28" y="108" width="140" height="80" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="98" y="143" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="600">shapefiles</text>
+  <text x="98" y="163" text-anchor="middle" fill="#94A3B8" font-size="10.8">6 files · 20 mb</text>
+
+  <!-- arrow 1 -> 2 -->
+  <line x1="168" y1="148" x2="198" y2="148" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- box 2: python pipeline -->
+  <g clip-path="url(#clip-b2)">
+    <rect x="202" y="92" width="186" height="112" fill="#1E293B"/>
+    <rect x="202" y="92" width="186" height="4" fill="#3B82F6"/>
+  </g>
+  <rect x="202" y="92" width="186" height="112" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="295" y="122" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="600">python pipeline</text>
+  <text x="295" y="144" text-anchor="middle" fill="#CBD5E1" font-size="10.4">measure distances (utm48s)</text>
+  <text x="295" y="162" text-anchor="middle" fill="#CBD5E1" font-size="10.4">simplify map shapes</text>
+  <text x="295" y="180" text-anchor="middle" fill="#CBD5E1" font-size="10.4">train &amp; check models</text>
+
+  <!-- fork arrows 2 -> 3a / 3b -->
+  <path d="M 388 148 H 406 V 111 H 420" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M 406 148 V 185 H 420" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+
+  <!-- box 3a: geojson layers -->
+  <g clip-path="url(#clip-b3a)">
+    <rect x="424" y="78" width="166" height="66" fill="#1E293B"/>
+    <rect x="424" y="78" width="166" height="4" fill="#10B981"/>
+  </g>
+  <rect x="424" y="78" width="166" height="66" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="507" y="107" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">map layers (geojson)</text>
+  <text x="507" y="126" text-anchor="middle" fill="#94A3B8" font-size="10.5">6 files · 1.8 mb total</text>
+
+  <!-- box 3b: random forest json -->
+  <g clip-path="url(#clip-b3b)">
+    <rect x="424" y="152" width="166" height="66" fill="#1E293B"/>
+    <rect x="424" y="152" width="166" height="4" fill="#F59E0B"/>
+  </g>
+  <rect x="424" y="152" width="166" height="66" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="507" y="181" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="600">random forest (json)</text>
+  <text x="507" y="200" text-anchor="middle" fill="#94A3B8" font-size="10.5">100 trees · 0.25 mb</text>
+
+  <!-- merge arrows 3a / 3b -> 4 -->
+  <path d="M 590 111 H 608 V 148 H 622" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M 590 185 H 608 V 148" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- box 4: static website -->
+  <g clip-path="url(#clip-b4)">
+    <rect x="626" y="92" width="186" height="112" fill="#1E293B"/>
+    <rect x="626" y="92" width="186" height="4" fill="#3B82F6"/>
+  </g>
+  <rect x="626" y="92" width="186" height="112" rx="8" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="719" y="122" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="600">static website</text>
+  <text x="719" y="144" text-anchor="middle" fill="#CBD5E1" font-size="10.4">cloudflare workers (3.2 mb)</text>
+  <text x="719" y="162" text-anchor="middle" fill="#CBD5E1" font-size="10.4">maplibre gl interactive map</text>
+  <text x="719" y="180" text-anchor="middle" fill="#CBD5E1" font-size="10.4">browser predictions (&lt;0.1 ms)</text>
+
+  <!-- subtle stage captions -->
+  <text x="295" y="236" text-anchor="middle" fill="#64748B" font-size="10.5">runs offline when data changes</text>
+  <text x="719" y="236" text-anchor="middle" fill="#64748B" font-size="10.5">no backend needed for visitors</text>
+</svg>

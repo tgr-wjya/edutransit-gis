@@ -1,99 +1,73 @@
-[![CI Pipeline](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml/badge.svg)](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml)
+[![ci](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tgr-wjya/edutransit-gis/actions/workflows/ci.yml)
 
-# EduTransit GIS
+# edutransit gis
 
-**Jabodetabek Transit Accessibility & Campus Suitability Platform**
+an old academic project turned into an interactive web map. it checks how close universities in greater jakarta (jabodetabek) and karawang are to public transit, and tries to guess which sub-districts (*kecamatan*) might make sense for a future satellite campus.
 
-Live app: [https://edutransit.tegarwk.dev/](https://edutransit.tegarwk.dev/)
+live at [edutransit.tegarwk.dev](https://edutransit.tegarwk.dev/)
 
-Interactive WebGIS and spatial Machine Learning platform mapping mass-transit accessibility for 266 higher-education institutions and forecasting satellite campus suitability across 299 sub-districts (*kecamatan*) in Greater Jakarta (Jabodetabek) and Karawang.
+![edutransit gis map showing campuses and lines to their nearest transit stops](docs/images/transit-explorer.png)
 
-![EduTransit GIS — Transit Accessibility Explorer with Spider-Line Inspector](docs/images/transit-explorer.png)
+## what it covers
 
-## Key Metrics
+- 266 campuses (41 public / `ptn`, 225 private / `pts`) across 299 sub-districts in 22 cities and regencies
+- 162 rail stations (125 `krl`, 24 `lrt`, 13 `mrt`) and 900 transjakarta stops
+- 138 of 266 campuses (51.9%) are more than 1,000 m from a train station and more than 500 m from a transjakarta stop
+- those campuses account for 1,126,456 of 2,297,296 enrolled students (49.0%)
 
-| Category | Metric | Value |
-| :--- | :--- | :--- |
-| **Domain Scale** | Higher-education campuses mapped | 266 (`41 PTN` public, `225 PTS` private) |
-| **Domain Scale** | Mass-transit nodes & admin zones | 162 rail hubs (`125 KRL`, `24 LRT`, `13 MRT`), 900 TransJakarta stops, 299 sub-districts (22 municipalities) |
-| **Transit Deficit** | Transit-Isolated campuses (>1,000 m rail and >500 m BRT) | **138 / 266 (51.9%)** |
-| **Student Impact** | Students enrolled at Transit-Isolated campuses | **1,126,456 / 2,297,296 (49.0%)** |
-| **Spatial Optimization** | Raw shapefiles -> web GeoJSON payload | `94 MB -> 20 MB` canonical raw -> **1.8 MB** total web GeoJSON (`subdistricts.geojson` 0.95 MB) |
-| **Client-Side ML** | Exported Random Forest (100 trees, pure TypeScript) | **0.25 MB** JSON, **`< 0.1 ms`** inference, **`1.11e-16`** max probability diff vs scikit-learn (299/299 parity in CI) |
-| **Production Bundle** | Cloudflare Workers Static Assets (`web/dist`) | **3.2 MB** static output, zero backend cold starts |
+## views
 
-## Architecture & Data Flow
+### campus suitability and what-if tool
 
-EduTransit GIS separates metric UTM48S geospatial processing and Spatial Cross-Validation in Python from a zero-cold-start WebGL frontend served on Cloudflare Workers Static Assets.
+colors each of the 299 sub-districts by model prediction, actual label, or confidence, with industrial estates and toll roads drawn on top. you can change the inputs in the side panel and watch the random forest prediction update right in the browser, along with which inputs pushed it up or down.
 
-```mermaid
-flowchart LR
-    RAW["6 Canonical Shapefiles (20 MB, UTM48S and WGS84)"] --> PY["Python Pipeline"]
-    PY --> FEAT["UTM48S Feature Extraction and Douglas-Peucker"]
-    PY --> CV["Spatial GroupKFold vs Stratified 5-Fold CV"]
-    FEAT --> GEO["6 Web GeoJSON Layers (1.8 MB)"]
-    CV --> ART["RF Tree JSON (0.25 MB), Metrics, Parity Fixtures"]
-    GEO --> CF["Cloudflare Workers Static Assets"]
-    ART --> CF
-    CF --> MAP["MapLibre GL JS (Carto Vector Tiles, 60 FPS)"]
-    CF --> TSML["Pure TypeScript RF and Saabas (under 0.1 ms)"]
-```
+![suitability map and side panel what-if simulator](docs/images/suitability-simulator.png)
 
-```text
-edutransit-gis/
-├── data/
-│   ├── raw/                  # 6 canonical deduplicated shapefiles (20 MB total)
-│   └── processed/            # Extracted UTM48S features and out-of-fold predictions CSV
-├── docs/images/              # Live UI captures and Spatial CV ablation SVG
-├── pipeline/                 # Python spatial feature engineering, Spatial CV, and model export
-│   ├── pyproject.toml
-│   ├── edutransit_pipeline/
-│   │   ├── config.py         # CRS constants, feature metadata, class labels
-│   │   ├── spatial.py        # UTM48S metric calculations, Douglas-Peucker simplification
-│   │   ├── modeling.py       # Spatial GroupKFold vs Stratified CV, calibration, permutation importance
-│   │   ├── export_tree.py    # Compact JSON tree serializer + Saabas path attribution reference
-│   │   └── build.py          # End-to-end build CLI (`edutransit-build`)
-│   └── tests/                # Pytest suite (CRS, spatial extraction, CV schema, sklearn parity)
-├── web/                      # Vite + React + TypeScript + Tailwind CSS + MapLibre GL JS
-│   ├── public/data/          # Optimized GeoJSONs (<1 MB polygons) + model_artifact.json + metrics
-│   ├── src/
-│   │   ├── ml/               # Pure TypeScript Random Forest evaluator + Saabas explainer (<0.1 ms)
-│   │   ├── components/       # MapCanvas, FilterDock, InspectorDrawer, SimulatorDrawer,
-│   │   │                     # TransitGapView, ModelEvaluationView, TopBar
-│   │   └── hooks/            # Dataset loader and system-aware color-scheme controller
-│   └── wrangler.jsonc        # Cloudflare Workers Static Assets configuration
-├── .github/workflows/ci.yml  # Python lint/tests, TS typecheck/lint/Vitest parity, Lighthouse CI
-└── .lighthouserc.json        # Lighthouse performance and accessibility assertions
-```
+### model evaluation
 
-## Interface Views
+compares three models (`logistic regression`, `histgradientboosting`, and `random forest`) with calibration curves, confusion matrices, and feature importance charts.
 
-### ML Suitability Zoning & Live What-If Simulator
-Choropleth of 299 sub-districts (Spatial CV Out-of-Fold Prediction, Ground Truth, or Model Confidence) layered with Industrial Estates and Toll Road corridors. The right drawer runs the 100-tree Random Forest client-side with real-time Saabas tree-path attributions.
+![model evaluation view with comparison charts](docs/images/model-evaluation.png)
 
-![EduTransit GIS — ML Suitability Zoning and Live What-If Simulator](docs/images/suitability-simulator.png)
+when testing, sub-districts are grouped by city or regency (`GroupKFold`) instead of split at random. that keeps neighboring sub-districts from ending up in both training and test sets and making the score look better than it is.
 
-### Spatial Cross-Validation & Model Evaluation
-Compares Random Forest, HistGradientBoosting, and Logistic Regression across 5 canonical spatial features vs 7 features (+nearest rail and BRT distances) under Spatial `GroupKFold` (grouped by municipality) and Stratified 5-Fold CV, with interactive confusion matrices, calibration curves, and held-out permutation importance.
+adding raw distance to rail and transjakarta made accuracy drop across all models when tested on unseen cities or regencies. transjakarta is mostly inside dki jakarta, so that pattern doesn't hold up as well in outer areas. because of that, the app uses the simpler 5-feature version.
 
-![EduTransit GIS — Spatial Cross-Validation and Model Evaluation](docs/images/model-evaluation.png)
+![chart comparing grouped vs random 5-fold accuracy](docs/images/spatial-cv-ablation.svg)
 
-## Spatial Cross-Validation Benchmark
-
-Grouping folds by municipality (`GroupKFold`) prevents spatial autocorrelation leakage between adjacent sub-districts. Adding raw rail and TransJakarta distances drops Spatial CV accuracy across all models because BRT coverage is concentrated inside DKI Jakarta and shifts across outer regencies — justifying the spatially robust 5-feature baseline for client-side serving.
-
-![Spatial GroupKFold vs Stratified 5-Fold Accuracy Ablation](docs/images/spatial-cv-ablation.svg)
-
-| Model | Feature Set | Spatial GroupKFold Acc | Stratified 5-Fold Acc | Spatial Macro F1 | Spatial Log Loss |
+| model | features | grouped accuracy | random 5-fold | macro f1 | log loss |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| Logistic Regression | Baseline (5 Spatial) | 93.3% | 94.3% | 0.935 | 0.242 |
-| HistGradientBoosting | Baseline (5 Spatial) | 89.3% | 90.0% | 0.896 | 0.425 |
-| **Random Forest (Serving)** | **Baseline (5 Spatial)** | **83.6%** | **85.3%** | **0.841** | **0.407** |
-| Random Forest | Enriched (+2 Transit) | 78.6% | 81.3% | 0.791 | 0.521 |
+| logistic regression | 5 spatial | 93.3% | 94.3% | 0.935 | 0.242 |
+| histgradientboosting | 5 spatial | 89.3% | 90.0% | 0.896 | 0.425 |
+| random forest (used in app) | 5 spatial | 83.6% | 85.3% | 0.841 | 0.407 |
+| random forest | 5 spatial + 2 transit | 78.6% | 81.3% | 0.791 | 0.521 |
 
-## Local Development
+## how it works
 
-### 1. Run the Python GIS & ML Pipeline
+![how edutransit gis works: raw shapefiles through python pipeline to static geojson and random forest json on cloudflare workers](docs/images/data-flow.svg)
+
+the map cleanup and model training happen ahead of time in python:
+
+- distances are measured in meters (`utm48s`), and map shapes are simplified so the browser doesn't choke on them (94 mb raw shapefiles down to 20 mb cleaned, then 1.8 mb of geojson; `subdistricts.geojson` is 0.95 mb)
+- the 100-tree random forest is exported as a 0.25 mb json file
+- the frontend is just static files (3.2 mb built) with no backend to wake up. a small typescript function reads the json file and runs predictions in the browser in under 0.1 ms, matching scikit-learn across all 299 sub-districts (`1.11e-16` max probability difference, checked in ci)
+
+project layout:
+
+- `data/` holds the 6 cleaned shapefiles (20 mb) and exported csv files
+- `pipeline/` holds the python scripts and tests for map processing, training, and exporting
+- `web/` holds the react map app, the typescript random forest runner, and cloudflare config
+
+## stack
+
+- python, pandas, scikit-learn, shapely, pyproj, pyshp
+- react, typescript, vite, tailwind css, maplibre gl js
+- cloudflare workers static assets
+
+## running locally
+
+1. run the python pipeline and tests:
+
 ```bash
 cd pipeline
 python3 -m venv .venv
@@ -103,14 +77,16 @@ python3 -m venv .venv
 .venv/bin/pytest --cov=edutransit_pipeline tests
 ```
 
-### 2. Run the WebGIS Frontend
+2. start the web app:
+
 ```bash
 cd web
 bun install
 bun run dev
 ```
 
-### 3. Verify Typecheck, Lint, ML Parity Tests, and Production Build
+3. run typecheck, lint, tests (including python-vs-typescript model parity), and build:
+
 ```bash
 cd web
 bun run typecheck
@@ -119,19 +95,14 @@ bun run test
 bun run build
 ```
 
-## Deploying to Cloudflare Workers (Static Assets)
+## deployment
 
-Configured in `web/wrangler.jsonc` for Cloudflare Workers Static Assets with SPA fallback and observability enabled:
-- **Root directory**: `/web`
-- **Build command**: `bun run build`
-- **Deploy command**: `npx wrangler deploy`
-- **Preview command**: `npx wrangler preview`
+configured in `web/wrangler.jsonc` for cloudflare workers static assets:
 
-Or deploy manually via Wrangler from `web/`:
-```bash
-bun run build
-bunx wrangler deploy
-```
+- root directory: `/web`
+- build command: `bun run build`
+- deploy command: `npx wrangler deploy`
+- preview command: `npx wrangler preview`
 
 ---
 
