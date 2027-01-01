@@ -104,6 +104,10 @@ configured in `web/wrangler.jsonc` for cloudflare workers static assets:
 - deploy command: `npx wrangler deploy`
 - preview command: `npx wrangler preview`
 
+## license
+
+all rights reserved — see [LICENSE](LICENSE). copyright registration (*hak cipta / hki*) for the compiled dataset and spatial analysis is currently in progress.
+
 ---
 
 made with ◉‿◉
